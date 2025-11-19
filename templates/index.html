@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dropout Prediction System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        form {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+        }
+
+        select:focus, input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Student Dropout Prediction System</h1>
+            <p>Enter student information to predict academic outcome</p>
+        </div>
+
+        <form action="/predict" method="post">
+            <div class="row">
+                <div class="form-group">
+                    <label for="marital_status">Marital Status</label>
+                    <select name="marital_status" id="marital_status" required>
+                        <option value="">-- Select --</option>
+                        <option value="1">Single</option>
+                        <option value="2">Married</option>
+                        <option value="3">Widower</option>
+                        <option value="4">Divorced</option>
+                        <option value="5">Facto union</option>
+                        <option value="6">Legally separated</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">Gender</label>
+                    <select name="gender" id="gender" required>
+                        <option value="">-- Select --</option>
+                        <option value="1">Male</option>
+                        <option value="0">Female</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="age">Age at Enrollment</label>
+                    <input type="number" name="age" id="age" min="16" max="70" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="scholarship">Scholarship Holder</label>
+                    <select name="scholarship" id="scholarship" required>
+                        <option value="">-- Select --</option>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Course</label>
+                <select name="course" id="course" required>
+                    <option value="">-- Select --</option>
+                    <option value="1">Biofuel Production Technologies</option>
+                    <option value="2">Animation and Multimedia Design</option>
+                    <option value="3">Social Service (evening attendance)</option>
+                    <option value="4">Agronomy</option>
+                    <option value="5">Communication Design</option>
+                    <option value="6">Veterinary Nursing</option>
+                    <option value="7">Informatics Engineering</option>
+                    <option value="8">Equiniculture</option>
+                    <option value="9">Management</option>
+                    <option value="10">Social Service</option>
+                    <option value="11">Tourism</option>
+                    <option value="12">Nursing</option>
+                    <option value="13">Oral Hygiene</option>
+                    <option value="14">Advertising and Marketing Management</option>
+                    <option value="15">Journalism and Communication</option>
+                    <option value="16">Basic Education</option>
+                    <option value="17">Management (evening attendance)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="prev_qual">Previous Qualification</label>
+                <select name="prev_qual" id="prev_qual" required>
+                    <option value="">-- Select --</option>
+                    <option value="1">Secondary education</option>
+                    <option value="2">Higher education—bachelor's degree</option>
+                    <option value="3">Higher education—degree</option>
+                    <option value="4">Higher education—master's degree</option>
+                    <option value="5">Higher education—doctorate</option>
+                    <option value="6">Frequency of higher education</option>
+                    <option value="9">Other—11th year of schooling</option>
+                    <option value="12">Basic education 3rd cycle (9th/10th/11th year) or equivalent</option>
+                    <option value="13">Basic education 2nd cycle (6th/7th/8th year) or equivalent</option>
+                    <option value="14">Technological specialization course</option>
+                    <option value="15">Higher education—degree (1st cycle)</option>
+                    <option value="16">Professional higher technical course</option>
+                    <option value="17">Higher education—master's degree (2nd cycle)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="mother_qual">Mother's Qualification</label>
+                <select name="mother_qual" id="mother_qual" required>
+                    <option value="">-- Select --</option>
+                    <option value="1">Secondary Education—12th Year of Schooling or Equivalent</option>
+                    <option value="2">Higher Education—bachelor's degree</option>
+                    <option value="3">Higher Education—degree</option>
+                    <option value="4">Higher Education—master's degree</option>
+                    <option value="5">Higher Education—doctorate</option>
+                    <option value="6">Frequency of Higher Education</option>
+                    <option value="7">12th Year of Schooling—not completed</option>
+                    <option value="8">11th Year of Schooling—not completed</option>
+                    <option value="9">7th Year (Old)</option>
+                    <option value="10">Other—11th Year of Schooling</option>
+                    <option value="11">2nd year complementary high school course</option>
+                    <option value="12">10th Year of Schooling</option>
+                    <option value="13">General commerce course</option>
+                    <option value="14">Basic Education 3rd Cycle (9th/10th/11th Year) or Equivalent</option>
+                    <option value="15">Complementary High School Course</option>
+                    <option value="16">Technical-professional course</option>
+                    <option value="17">Complementary High School Course—not concluded</option>
+                    <option value="18">7th year of schooling</option>
+                    <option value="19">2nd cycle of the general high school course</option>
+                    <option value="20">9th Year of Schooling—not completed</option>
+                    <option value="21">8th year of schooling</option>
+                    <option value="22">General Course of Administration and Commerce</option>
+                    <option value="23">Supplementary Accounting and Administration</option>
+                    <option value="24">Unknown</option>
+                    <option value="25">Cannot read or write</option>
+                    <option value="26">Can read without having a 4th year of schooling</option>
+                    <option value="27">Basic education 1st cycle (4th/5th year) or equivalent</option>
+                    <option value="28">Basic Education 2nd Cycle (6th/7th/8th Year) or equivalent</option>
+                    <option value="29">Technological specialization course</option>
+                    <option value="30">Higher education—degree (1st cycle)</option>
+                    <option value="31">Specialized higher studies course</option>
+                    <option value="32">Professional higher technical course</option>
+                    <option value="33">Higher Education—master's degree (2nd cycle)</option>
+                    <option value="34">Higher Education—doctorate (3rd cycle)</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label for="units1">Curricular Units 1st Semester (Approved)</label>
+                    <input type="number" name="units1" id="units1" min="0" max="20" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="units2">Curricular Units 2nd Semester (Approved)</label>
+                    <input type="number" name="units2" id="units2" min="0" max="20" step="1" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Predict Outcome</button>
+        </form>
+    </div>
+</body>
+</html>

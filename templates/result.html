@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .content {
+            padding: 50px 40px;
+        }
+
+        .result-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+
+        .result-text {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .prediction {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .graduate {
+            color: #10b981;
+            background-color: #d1fae5;
+        }
+
+        .dropout {
+            color: #ef4444;
+            background-color: #fee2e2;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-back:active {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 40px 25px;
+            }
+
+            .prediction {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 Prediction Result</h1>
+        </div>
+
+        <div class="content">
+            {% if prediction == "Graduate" %}
+                <div class="result-icon">✅</div>
+                <p class="result-text">The student is predicted to:</p>
+                <div class="prediction graduate">{{ prediction }}</div>
+                <p class="description">
+                    Based on the provided information, the model predicts that this student 
+                    is likely to successfully complete their course and graduate.
+                </p>
+            {% else %}
+                <div class="result-icon">⚠️</div>
+                <p class="result-text">The student is predicted to:</p>
+                <div class="prediction dropout">{{ prediction }}</div>
+                <p class="description">
+                    Based on the provided information, the model predicts that this student 
+                    is at risk of dropping out. Early intervention and support may help improve outcomes.
+                </p>
+            {% endif %}
+
+            <a href="/" class="btn-back">← Make Another Prediction</a>
+        </div>
+    </div>
+</body>
+</html>
